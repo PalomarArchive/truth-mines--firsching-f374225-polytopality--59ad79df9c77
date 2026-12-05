@@ -1,0 +1,54 @@
+{
+  "title": "Polytopality of Firsching's Neighborly 3-Sphere F374225 (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization proving unconditionally that Firsching's 12-vertex 2-neighborly simplicial 3-sphere F374225 (M. Firsching, Math. Program. 166 (2017), Theorem 21(iv) and Question 4; arXiv:1508.02531) is the exact boundary complex of a full-dimensional simplicial convex 4-polytope in R^4, witnessed by 12 explicit integer points in [-70794, 70794]^4 in strict general position. Verified directly over Mathlib v4.35.0 (convexHull, Set.extremePoints, AffineIndependent, affineSpan, Matrix.det, and supporting hyperplanes) using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), with zero sorry outside Challenge.lean and zero native_decide. Combined externally with the Miyata-Padrol (2015) enumeration and Firsching's (2017) classification of the other 556,143 neighborly rank-5 oriented matroids on 12 elements (not formalized here), this settles the exact count of combinatorial types of 12-vertex neighborly 4-polytopes as 556,062; inscribability of F374225 (second half of Question 4) remains open.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "convex polytopes",
+    "neighborly 4-polytopes",
+    "simplicial 3-spheres",
+    "polytopality",
+    "Firsching F374225",
+    "discrete geometry"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/s10107-017-1120-0",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1508.02531",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1080/10586458.2015.1015084",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jsc.2022.04.013",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2109.15247",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-1-4613-8431-1",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

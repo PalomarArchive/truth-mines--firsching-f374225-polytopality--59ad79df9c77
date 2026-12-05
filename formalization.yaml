@@ -1,0 +1,232 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Polytopality of Firsching's Neighborly 3-Sphere F374225 (Lean 4)
+  description: >-
+    Standalone Lean 4.35.0 formalization proving unconditionally that Firsching's 12-vertex
+    2-neighborly simplicial 3-sphere F374225 (M. Firsching, Math. Program. 166 (2017), Theorem
+    21(iv) and Question 4; arXiv:1508.02531) is polytopal, i.e., realized as the exact boundary
+    complex of a full-dimensional simplicial convex 4-polytope in R^4. Directly over Mathlib's
+    convexHull, Set.extremePoints, AffineIndependent, affineSpan, and supporting hyperplanes, the
+    two Palomar Comparator-checked theorems in Challenge.lean establish: (1) there exist 12 integer
+    points in [-70794, 70794]^4 in strict general position (all 792 five-tuples and all 495
+    four-tuples affinely independent, at most 4 vertices on any nontrivial hyperplane, affineSpan =
+    top) whose convex hull has extreme points equal to those 12 vertices, realizes all 54 tetrahedra
+    of F374225 as strict 3-simplex facets, satisfies exact one-sidedness of a 4-subset iff it lies
+    in F374225, and identifies every supporting hyperplane containing at least 4 vertices with a
+    unique facet of F374225 (firsching_f374225_polytopal); and (2) the transcribed 54-facet complex
+    F374225 is a 2-neighborly closed 3-pseudomanifold on 12 vertices with 54 facets, all 66 edges,
+    108 ridges each contained in exactly 2 facets, and a connected dual facet-ridge graph
+    (f374225_combinatorial_pseudomanifold). Every proof uses only the three standard Lean axioms
+    (propext, Classical.choice, Quot.sound) with zero sorry outside Challenge.lean and zero
+    native_decide. Combining this theorem externally with the Miyata-Padrol (2015) enumeration of
+    all 556,144 neighborly rank-5 oriented matroids on 12 elements and Firsching's (2017)
+    classification of the remaining 556,143 cases (556,061 realized, 82 non-realizable; neither
+    external census is formalized here) settles the number of combinatorial types of 12-vertex
+    neighborly 4-polytopes as 556,062. Inscribability of F374225 (second half of Firsching Question
+    4) remains open and is not addressed here.
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.MG
+    - math.CO
+  msc2020:
+    - "52B11"
+    - "52B05"
+    - "52B40"
+    - "52B70"
+sources:
+  - title: >-
+      Explicit integer 4-polytope realization and machine-checked Lean 4 proof of polytopality for
+      Firsching's neighborly 3-sphere F374225
+    type: original-proof
+    relationship: other
+    note: >-
+      Exhibits 12 explicit integer vertices in [-70794, 70794]^4 and proves in Lean 4.35.0 (via a
+      single-pass kernel verification of all C(12,4) = 495 four-tuples covering all C(12,5) = 792
+      five-point orientations, together with an exact 4x4 Matrix.det bridge, Cramer non-singularity,
+      normal scaling uniqueness, convex hull intersection, and extreme-point characterization) that
+      the convex hull of these 12 points is a full-dimensional simplicial 4-polytope in strict
+      general position whose exact boundary complex is F374225. This answers the first half of
+      Firsching (2017, Question 4) in the affirmative and settles the single undecided case of
+      Firsching (2017, Theorem 21(iv)). Automated prior-art checks on 2026-12-04 and 2026-12-05
+      across arXiv, OpenAlex, Palomar, GitHub, Zenodo, and LeftToSolve, together with inspection of
+      Gouveia-Macchia-Wiebe (2023) and mo271/polytope-data at commit
+      5ac1c22a04318eb9a944c06b79171c40c5d0eb58, found no prior published or formalized realization
+      or non-realizability proof for F374225; global novelty beyond searched indexed sources as of
+      2026-12-05 is not claimed.
+  - title: "Realizability and inscribability for simplicial polytopes via nonlinear optimization"
+    authors:
+      - Moritz Firsching
+    id: https://doi.org/10.1007/s10107-017-1120-0
+    type: paper
+    location: "Mathematical Programming 166 (2017), pp. 273-295 (Theorem 21(iv) and Question 4); arXiv:1508.02531"
+    relationship: background
+    note: >-
+      Poses Question 4 ("Is there a 4-dimensional polytope on 12 vertices with facet list F 374225?
+      Is it inscribable?") and records in Theorem 21(iv) that of the 556,144 neighborly rank-5
+      oriented matroids on 12 elements enumerated by Miyata and Padrol (2015), 556,061 are
+      realizable, 82 are non-realizable via biquadratic final polynomials, and F374225 is the sole
+      undecided case (giving "556 061 or 556 062" combinatorial types). The 54 facet 4-tuples in
+      Challenge.lean are transcribed verbatim from Theorem 21(iv) of arXiv:1508.02531v2.
+  - title: "Enumerating Neighborly Polytopes and Oriented Matroids"
+    authors:
+      - Hiroyuki Miyata
+      - Arnau Padrol
+    id: https://doi.org/10.1080/10586458.2015.1015084
+    type: paper
+    location: "Experimental Mathematics 24(4) (2015), pp. 489-505"
+    relationship: background
+    note: >-
+      Enumerates all 556,144 neighborly rank-5 oriented matroids on 12 elements, establishing the
+      complete finite list whose sole remaining realizability case is F374225. This external
+      enumeration is not formalized here.
+  - title: "General non-realizability certificates for spheres with linear programming"
+    authors:
+      - João Gouveia
+      - Antonio Macchia
+      - Amy Wiebe
+    id: https://doi.org/10.1016/j.jsc.2022.04.013
+    type: paper
+    location: "Journal of Symbolic Computation 114 (2023), pp. 172-192 (Table 1 and Remark 18); arXiv:2109.15247"
+    relationship: background
+    note: >-
+      Searches for linear-programming non-realizability certificates for F374225 (and T2775),
+      reports "not found" in Table 1, and notes in Remark 18 that F374225 remains undecided.
+  - title: "Lectures on Polytopes"
+    authors:
+      - Günter M. Ziegler
+    id: https://doi.org/10.1007/978-1-4613-8431-1
+    type: book
+    location: "Graduate Texts in Mathematics 152, Springer (1995)"
+    relationship: background
+    note: >-
+      Standard reference for convex polytopes, supporting hyperplanes, face lattices, and
+      simplicial polytopes.
+  - title: "polytope-data (Firsching's companion polytope realizations repository)"
+    authors:
+      - Moritz Firsching
+    id: https://github.com/mo271/polytope-data/tree/5ac1c22a04318eb9a944c06b79171c40c5d0eb58
+    type: other
+    location: "Commit 5ac1c22a04318eb9a944c06b79171c40c5d0eb58 (release v1.0, neighborly12_4inscribed.txt.xz)"
+    relationship: background
+    note: >-
+      Records Firsching's 556,061 realized 12-vertex neighborly 4-polytopes with labels 0..556143
+      and 83 missing labels, consisting of the 82 proven non-realizable cases plus index 374225.
+related_formalizations:
+  - id: >-
+      https://github.com/tomato414941/truth-mines/tree/7b2a854d7240eded9e9c3333cee46f07d203ea5b/TruthMines/FirschingPolytopality
+    relationship: adapts
+    note: >-
+      Upstream Lean 4.35.0 formalization in the truth-mines repository (at commit
+      7b2a854d7240eded9e9c3333cee46f07d203ea5b) from which this standalone Lean 4.35.0
+      module-system package was extracted into Challenge/Solution format for Palomar Comparator
+      verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of both Palomar Comparator-checked theorems in
+    Challenge.lean: (1) firsching_f374225_polytopal, proving unconditionally that F374225 admits a
+    12-vertex integer 4-polytope realization in [-70794, 70794]^4 in strict general position with
+    exact boundary complex F374225; and (2) f374225_combinatorial_pseudomanifold, certifying that
+    f374225Facets is a 2-neighborly closed 3-pseudomanifold on 12 vertices with f-vector
+    (12, 66, 108, 54) and connected dual facet-ridge graph. The explicit witness f374225IntPoint
+    and witness theorem f374225Point_realizes_f374225 are also exported in
+    FirschingPolytopality/Data.lean and FirschingPolytopality/Main.lean. Uses only standard Lean
+    axioms [propext, Classical.choice, Quot.sound], zero native_decide, and zero sorry outside
+    Challenge.lean. External census results (Miyata-Padrol 2015 and Firsching 2017 for the other
+    556,143 cases, yielding the corollary total of 556,062) are not formalized here; inscribability
+    of F374225 (second half of Question 4), T2775 (Question 5), and Question 2 remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "FirschingPolytopality.firsching_f374225_polytopal"
+      file: "FirschingPolytopality/Main.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "FirschingPolytopality.f374225_combinatorial_pseudomanifold"
+      file: "FirschingPolytopality/Main.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI-assisted sequential linear-programming search and integer rounding (untrusted certificate
+        discovery), Lean 4.35.0 formalization over Mathlib, automated prior-art and statement-fidelity
+        audits, and standalone module-system packaging under human supervision by Toru Tanaka.
+  notes: >-
+    Untrusted numerical sequential-LP search and rounding discovered the 12 integer vertices in
+    [-70794, 70794]^4; none of the numerical search code is trusted by the proof. Agentic LLM
+    workflows assisted with writing the Lean 4.35.0 formalization over Mathlib and packaging this
+    standalone Palomar Comparator repository under supervision by Toru Tanaka. Every algebraic,
+    combinatorial, and convex-geometric obligation is verified mechanically by the Lean 4.35.0
+    kernel (and independent NanoDa check in Palomar preflight) with zero native_decide.
+fidelity:
+  divergences: >-
+    Challenge.lean states firsching_f374225_polytopal existentially over 12 integer points
+    pInt : Fin 12 -> Fin 4 -> Z with |pInt i k| <= 70794 rather than hardcoding the witness
+    coordinates into the problem specification; the explicit witness f374225IntPoint and the
+    direct theorem f374225Point_realizes_f374225 are exported in FirschingPolytopality/Data.lean
+    and FirschingPolytopality/Main.lean. Polytopality is expressed directly over Mathlib's
+    convexHull R (Set.range p), Set.extremePoints R, AffineIndependent R, affineSpan R, and
+    nontrivial supporting hyperplanes {x | phi x = c} (phi != 0) without proxy definitions. Because
+    IsSimplicial4PolytopeRealization asserts strict general position (every 5 vertices affinely
+    independent, hence at most 4 vertices on any nontrivial hyperplane) and full 4-dimensionality
+    (affineSpan R P = top), every nontrivial supporting hyperplane H cuts out the simplex
+    convexHull R (p '' S) of its on-hyperplane vertex set S (|S| <= 4); faces with |S| <= 3 have
+    affine dimension at most 2, so the condition 4 <= |S| characterizes exactly the 3-dimensional
+    exposed faces (facets) of P, which are shown to be in exact bijection with f374225Facets. The
+    Lean proof verifies all C(12,4) = 495 four-tuples directly in the kernel (via checkQuadKernel
+    and exact 4D cross-product normal scaling) rather than appealing to Balinski's theorem on the
+    polar polytope. Lean proves unconditionally that F374225 is polytopal and satisfies the stated
+    2-neighborly closed 3-pseudomanifold invariants; the corollary count of 556,062 combinatorial
+    types of 12-vertex neighborly 4-polytopes relies additionally on the unformalized external
+    census of Miyata-Padrol (2015) and Firsching (2017) for the other 556,143 cases.
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Automated statement-fidelity, citation, and Lean hygiene audit"
+    - "Standalone Lean 4.35.0 build, axiom, and Palomar Comparator verification"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Palomar Comparator checks both headline
+    theorems listed in comparator.json; Lean 4.35.0 verifies the full library including the
+    explicit-witness realization theorems in FirschingPolytopality/Realization.lean and
+    FirschingPolytopality/Main.lean.
+alignment:
+  namespace: FirschingPolytopality
+  statements:
+    - source: "Polytopality of Firsching's neighborly 3-sphere F374225 (Firsching 2017, Theorem 21(iv) and first half of Question 4)"
+      lean: "FirschingPolytopality.firsching_f374225_polytopal"
+      module: Challenge
+      status: proved
+      note: >-
+        Proves the existence of 12 integer points in [-70794, 70794]^4 whose real embedding realizes
+        f374225Facets as the exact boundary complex of a full-dimensional simplicial convex
+        4-polytope in R^4 in strict general position.
+    - source: "Combinatorial 2-neighborly closed 3-pseudomanifold structure of F374225"
+      lean: "FirschingPolytopality.f374225_combinatorial_pseudomanifold"
+      module: Challenge
+      status: proved
+      note: >-
+        Certifies that f374225Facets consists of 54 four-element facets, contains all 66 = C(12,2)
+        edges (2-neighborly), has 108 three-element ridges each belonging to exactly two facets,
+        and has a connected dual facet-ridge graph.
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."

@@ -1,0 +1,8 @@
+module
+
+public import FirschingPolytopality.ChallengeDefs
+public import FirschingPolytopality.Data
+public import FirschingPolytopality.Combinatorics
+public import FirschingPolytopality.ConvexGeometry
+public import FirschingPolytopality.Realization
+public import FirschingPolytopality.Main
