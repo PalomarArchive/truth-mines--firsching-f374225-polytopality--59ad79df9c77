@@ -63,12 +63,39 @@ theorem f374225IntPoint_abs_le : ∀ (i : Fin 12) (k : Fin 4), |f374225IntPoint 
 lemma f374225FacetTuples_length : f374225FacetTuples.length = 54 := by
   decide
 
-lemma f374225FacetTuples_nodup : f374225FacetTuples.Nodup := by
+private def quadKey (t : Fin 12 × Fin 12 × Fin 12 × Fin 12) : ℕ :=
+  ((t.1.val * 12 + t.2.1.val) * 12 + t.2.2.1.val) * 12 + t.2.2.2.val
+
+private lemma pairwise_lt_of_isChain {α : Type*} (f : α → ℕ) :
+    ∀ l : List α, l.IsChain (fun a b ↦ f a < f b) → l.Pairwise (fun a b ↦ f a < f b)
+  | [], _ => List.Pairwise.nil
+  | [_], _ => List.Pairwise.cons (fun _ h ↦ (List.not_mem_nil h).elim) List.Pairwise.nil
+  | a :: b :: t, h => by
+    have hab : f a < f b := List.isChain_cons_cons.mp h |>.1
+    have hbt : (b :: t).Pairwise (fun x y ↦ f x < f y) :=
+      pairwise_lt_of_isChain f (b :: t) (List.isChain_cons_cons.mp h |>.2)
+    refine List.Pairwise.cons ?_ hbt
+    intro x hx
+    rcases List.mem_cons.mp hx with rfl | hxt
+    · exact hab
+    · exact lt_trans hab (List.rel_of_pairwise_cons hbt hxt)
+
+private lemma f374225FacetTuples_isChain_key :
+    f374225FacetTuples.IsChain (fun a b ↦ quadKey a < quadKey b) := by
+  decide
+
+lemma f374225FacetTuples_nodup : f374225FacetTuples.Nodup :=
+  (pairwise_lt_of_isChain quadKey f374225FacetTuples f374225FacetTuples_isChain_key).imp
+    (by intro a b hlt heq; subst heq; exact Nat.lt_irrefl _ hlt)
+
+private lemma f374225FacetTuples_strict_bool :
+    f374225FacetTuples.all
+      (fun t ↦ decide (t.1 < t.2.1 ∧ t.2.1 < t.2.2.1 ∧ t.2.2.1 < t.2.2.2)) = true := by
   decide
 
 lemma f374225FacetTuples_strict :
-    ∀ t ∈ f374225FacetTuples, t.1 < t.2.1 ∧ t.2.1 < t.2.2.1 ∧ t.2.2.1 < t.2.2.2 := by
-  decide
+    ∀ t ∈ f374225FacetTuples, t.1 < t.2.1 ∧ t.2.1 < t.2.2.1 ∧ t.2.2.1 < t.2.2.2 :=
+  fun t ht ↦ of_decide_eq_true (List.all_eq_true.mp f374225FacetTuples_strict_bool t ht)
 
 /-! ### Exact 4D algebraic primitives (`dot4`, `det4`, `cross4`) -/
 
